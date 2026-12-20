@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-core-data.local/schemas/social_profiles.schema.json",
+  "title": "Social Profiles",
+  "description": "Developer, coding, and professional profile links.",
+  "type": "object",
+  "required": ["profiles", "updated_at"],
+  "properties": {
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "platform", "url"],
+        "properties": {
+          "id": { "type": "string" },
+          "platform": { "type": "string" },
+          "username": { "type": ["string", "null"] },
+          "url": { "type": ["string", "null"] },
+          "is_primary": { "type": "boolean" },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

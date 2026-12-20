@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-core-data.local/schemas/certifications.schema.json",
+  "title": "Certifications",
+  "description": "Verified certifications, credentials, and training certificates with evidence links.",
+  "type": "object",
+  "required": ["items", "updated_at"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "issuer"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "issuer": { "type": "string" },
+          "issue_year": { "type": ["integer", "null"] },
+          "duration_hours": { "type": ["integer", "null"] },
+          "credential_url": { "type": ["string", "null"] },
+          "drive_folder_url": { "type": ["string", "null"] },
+          "skills": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

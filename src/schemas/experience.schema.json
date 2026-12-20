@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-core-data.local/schemas/experience.schema.json",
+  "title": "Experience",
+  "description": "Internships, work experience, and training programs.",
+  "type": "object",
+  "required": ["items", "updated_at"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "organization", "type", "start_date", "end_date", "location", "highlights"],
+        "properties": {
+          "id": { "type": "string" },
+          "role": { "type": "string" },
+          "organization": { "type": "string" },
+          "type": { "type": "string", "enum": ["internship", "full_time", "part_time", "contract", "freelance"] },
+          "start_date": { "type": "string" },
+          "end_date": { "type": "string" },
+          "location": { "type": "string" },
+          "duration_hours": { "type": "integer" },
+          "highlights": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "skills_used": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "certificate_id": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-core-data.local/schemas/profile.schema.json",
+  "title": "Profile",
+  "description": "Core personal identity, contact information, and professional summaries.",
+  "type": "object",
+  "required": ["id", "full_name", "email", "phone", "location", "summaries", "updated_at"],
+  "properties": {
+    "id": { "type": "string" },
+    "full_name": { "type": "string" },
+    "preferred_name": { "type": "string" },
+    "headline": { "type": "string" },
+    "email": { "type": "string", "format": "email" },
+    "phone": { "type": "string" },
+    "location": {
+      "type": "object",
+      "required": ["city", "state", "country"],
+      "properties": {
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "country": { "type": "string" },
+        "timezone": { "type": "string" }
+      }
+    },
+    "summaries": {
+      "type": "object",
+      "description": "Role-tailored or general professional summaries.",
+      "properties": {
+        "default": { "type": "string" },
+        "ai_llm_engineer": { "type": "string" },
+        "fullstack_developer": { "type": "string" }
+      },
+      "additionalProperties": { "type": "string" }
+    },
+    "availability": {
+      "type": "object",
+      "properties": {
+        "status": { "type": "string" },
+        "graduation_expected": { "type": "string" }
+      }
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

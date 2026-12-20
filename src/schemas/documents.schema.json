@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-core-data.local/schemas/documents.schema.json",
+  "title": "Documents",
+  "description": "Reference documents, resume variants, and evidence folders.",
+  "type": "object",
+  "required": ["items", "updated_at"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "type": { "type": "string", "enum": ["resume", "certificate_folder", "transcript", "portfolio", "other"] },
+          "focus_area": { "type": "string" },
+          "url": { "type": ["string", "null"] },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

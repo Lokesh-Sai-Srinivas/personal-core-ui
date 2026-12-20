@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-core-data.local/schemas/education.schema.json",
+  "title": "Education",
+  "description": "Academic degrees, institutions, grades, and timelines.",
+  "type": "object",
+  "required": ["items", "updated_at"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "institution", "degree", "start_date", "end_date", "location"],
+        "properties": {
+          "id": { "type": "string" },
+          "institution": { "type": "string" },
+          "degree": { "type": "string" },
+          "field_of_study": { "type": "string" },
+          "start_date": { "type": "string" },
+          "end_date": { "type": "string" },
+          "status": { "type": "string", "enum": ["in_progress", "completed"] },
+          "grade": {
+            "type": "object",
+            "required": ["type", "value", "scale"],
+            "properties": {
+              "type": { "type": "string" },
+              "value": { "type": "number" },
+              "scale": { "type": "number" },
+              "display": { "type": "string" }
+            }
+          },
+          "location": { "type": "string" },
+          "coursework": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

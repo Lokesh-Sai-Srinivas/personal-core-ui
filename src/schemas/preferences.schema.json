@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-core-data.local/schemas/preferences.schema.json",
+  "title": "Preferences",
+  "description": "Career, role, work mode, and ecosystem consumption preferences.",
+  "type": "object",
+  "required": ["target_roles", "work_modes", "updated_at"],
+  "properties": {
+    "target_roles": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "work_modes": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["remote", "hybrid", "onsite"] }
+    },
+    "opportunity_types": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["internship", "full_time", "part_time", "freelance"] }
+    },
+    "preferred_locations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

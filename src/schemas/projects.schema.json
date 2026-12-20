@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-core-data.local/schemas/projects.schema.json",
+  "title": "Projects",
+  "description": "Personal, academic, hackathon, and open-source projects with repository and deployment metadata.",
+  "type": "object",
+  "required": ["items", "updated_at"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "category", "summary", "tech_stack"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "tagline": { "type": "string" },
+          "category": {
+            "type": "string",
+            "enum": ["ai_llm", "fullstack", "computer_vision", "mobile", "automation", "interactive_3d", "dsa_competitive", "academic_lab", "other"]
+          },
+          "featured": { "type": "boolean" },
+          "is_fork": { "type": "boolean" },
+          "github_account": { "type": "string" },
+          "summary": { "type": "string" },
+          "highlights": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "tech_stack": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "primary_language": { "type": ["string", "null"] },
+          "links": {
+            "type": "object",
+            "properties": {
+              "github": { "type": ["string", "null"] },
+              "live_demo": { "type": ["string", "null"] },
+              "render_dashboard": { "type": ["string", "null"] }
+            },
+            "additionalProperties": false
+          },
+          "timeline": {
+            "type": "object",
+            "properties": {
+              "resume_period": { "type": "string" },
+              "repo_created_at": { "type": "string" },
+              "repo_updated_at": { "type": "string" }
+            },
+            "additionalProperties": false
+          },
+          "metrics": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}
